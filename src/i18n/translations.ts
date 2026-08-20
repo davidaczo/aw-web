@@ -8,12 +8,12 @@ export const LOCALES: { code: Locale; label: string }[] = [
 
 const ro = {
 	meta: {
-		title: 'Cordiss — Platformă field service',
+		title: 'Cordiss — Platformă digitală pentru lucrări de teren',
 		description: 'Cordiss digitalizează administrarea lucrărilor de teren: programare, monitorizare live, rapoarte foto obligatorii și semnătură digitală a clientului. Solicită un demo gratuit.',
 	},
 	nav: { demo: 'Solicită un demo' },
 	hero: {
-		title: 'Compania ta pierde ore prețioase în administrație haotică, nu în lucrări facturabile.',
+		title: 'Compania ta pierde ore prețioase în administrație haotică, nu în lucrări de teren facturabile.',
 		lede: 'Nu ai vizibilitate asupra cine și ce lucrează în teren, iar planificarea lucrărilor viitoare devine haos — Cordiss elimină ineficiența cu fluxuri digitale, monitorizare live și programare clară a echipei.',
 		ctaPrimary: 'Solicită un demo gratuit',
 		ctaGhost: 'Vezi cum funcționează ↓',
@@ -107,12 +107,12 @@ export type Dict = typeof ro;
 
 const en: Dict = {
 	meta: {
-		title: 'Cordiss — Field service platform',
+		title: 'Cordiss — Field Service Management Software',
 		description: 'Cordiss digitizes field service management: job scheduling, live tracking, mandatory photo reports, and digital client signatures. Request a free demo.',
 	},
 	nav: { demo: 'Request a demo' },
 	hero: {
-		title: 'Your company is losing hours to chaotic admin, not to billable work.',
+		title: 'Your company is losing hours to chaotic admin, not to billable field service work.',
 		lede: 'You have no visibility into who’s working on what in the field, and planning future jobs turns into chaos — Cordiss cuts the inefficiency with digital workflows, live tracking, and clear team scheduling.',
 		ctaPrimary: 'Request a free demo',
 		ctaGhost: 'See how it works ↓',
@@ -204,13 +204,13 @@ const en: Dict = {
 
 const hu: Dict = {
 	meta: {
-		title: 'Cordiss — Helyszíni szerviz platform',
+		title: 'Cordiss — Digitális munkalapkezelő szoftver',
 		description: 'A Cordiss digitalizálja a helyszíni szervizmunkák kezelését: ütemezés, élő nyomon követés, kötelező fotós jelentések és digitális ügyfél-aláírás. Igényelj ingyenes demót!',
 	},
 	nav: { demo: 'Demó igénylése' },
 	hero: {
 		title: 'A céged drága órákat veszít a kaotikus adminisztrációban, nem a munkában.',
-		lede: 'Nincs rálátásod arra, ki min dolgozik a terepen, a jövőbeli munkák tervezése pedig káosszá válik — a Cordiss digitális folyamatokkal, élő nyomon követéssel és átlátható ütemezéssel szünteti meg a hatékonyságvesztést.',
+		lede: 'Nincs rálátásod arra, ki min dolgozik a terepen, a jövőbeli munkák tervezése pedig káosszá válik — a Cordiss digitális munkalapokkal, élő nyomon követéssel és átlátható ütemezéssel szünteti meg a hatékonyságvesztést.',
 		ctaPrimary: 'Ingyenes demó igénylése',
 		ctaGhost: 'Nézd meg, hogyan működik ↓',
 	},
@@ -253,7 +253,7 @@ const hu: Dict = {
 		flow: [
 			{ label: 'Kiosztás', alt: 'Új munka létrehozása 4 lépésben' },
 			{ label: 'Végrehajtás', alt: 'Aktív munkamenet, valós időben mérve' },
-			{ label: 'Jelentés', alt: 'Automatikusan generált PDF jelentés, ügyfélnek bemutatva' },
+			{ label: 'Jelentés', alt: 'Automatikusan generált digitális munkalap (PDF), ügyfélnek bemutatva' },
 			{ label: 'Aláírás', alt: 'Az ügyfél digitálisan aláírja a jelentést, elfogadva a munkát' },
 		],
 	},
@@ -263,7 +263,7 @@ const hu: Dict = {
 		steps: [
 			{ phase: 'START', title: 'Kötelező fotóellenőrzés', desc: 'A technikus fotókkal dokumentálja a kezdeti állapotot és az óraállást a munka indításakor.' },
 			{ phase: 'STOP', title: 'Fotós bizonyíték a befejezéskor', desc: 'A leállításkor készült fotók igazolják az elvégzett munkát, drasztikusan csökkentve az ügyféllel való vitákat.' },
-			{ phase: 'JELENTÉS', title: 'Azonnali PDF', desc: 'Az időbélyegek és a mentett fotók alapján az alkalmazás másodpercek alatt hivatalos PDF jelentést készít.' },
+			{ phase: 'JELENTÉS', title: 'Azonnali PDF', desc: 'Az időbélyegek és a mentett fotók alapján az alkalmazás másodpercek alatt hivatalos digitális munkalapot (PDF jelentést) készít.' },
 		],
 		callout: 'Eredmény: egyértelmű, átlátható és megcáfolhatatlan bizonyíték a munka minőségéről — azonnal elérhető az ügyfél és a vezetőség számára.',
 	},
