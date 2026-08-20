@@ -7,7 +7,10 @@ export const LOCALES: { code: Locale; label: string }[] = [
 ];
 
 const ro = {
-	meta: { title: 'Cordiss — Platformă field service' },
+	meta: {
+		title: 'Cordiss — Platformă field service',
+		description: 'Cordiss digitalizează administrarea lucrărilor de teren: programare, monitorizare live, rapoarte foto obligatorii și semnătură digitală a clientului. Solicită un demo gratuit.',
+	},
 	nav: { demo: 'Solicită un demo' },
 	hero: {
 		title: 'Compania ta pierde ore prețioase în administrație haotică, nu în lucrări facturabile.',
@@ -37,6 +40,7 @@ const ro = {
 			{ title: 'Lipsă de control în teren', desc: 'Managementul nu vede cine lucrează, unde se blochează procesul sau gradul de încărcare.' },
 			{ title: 'Dispute cu clienții', desc: 'Lipsa dovezilor clare privind durata și calitatea intervenției generează conflicte.' },
 		],
+		shotAlt: 'Calendarul lucrărilor în interfața de administrare Cordiss',
 	},
 	solution: {
 		eyebrow: 'Soluția',
@@ -102,7 +106,10 @@ const ro = {
 export type Dict = typeof ro;
 
 const en: Dict = {
-	meta: { title: 'Cordiss — Field service platform' },
+	meta: {
+		title: 'Cordiss — Field service platform',
+		description: 'Cordiss digitizes field service management: job scheduling, live tracking, mandatory photo reports, and digital client signatures. Request a free demo.',
+	},
 	nav: { demo: 'Request a demo' },
 	hero: {
 		title: 'Your company is losing hours to chaotic admin, not to billable work.',
@@ -132,6 +139,7 @@ const en: Dict = {
 			{ title: 'No control in the field', desc: 'Management can’t see who is working, where the process stalls, or the workload.' },
 			{ title: 'Disputes with clients', desc: 'The lack of clear proof of duration and quality generates conflicts.' },
 		],
+		shotAlt: 'Job calendar view in the Cordiss admin interface',
 	},
 	solution: {
 		eyebrow: 'The solution',
@@ -195,7 +203,10 @@ const en: Dict = {
 };
 
 const hu: Dict = {
-	meta: { title: 'Cordiss — Helyszíni szerviz platform' },
+	meta: {
+		title: 'Cordiss — Helyszíni szerviz platform',
+		description: 'A Cordiss digitalizálja a helyszíni szervizmunkák kezelését: ütemezés, élő nyomon követés, kötelező fotós jelentések és digitális ügyfél-aláírás. Igényelj ingyenes demót!',
+	},
 	nav: { demo: 'Demó igénylése' },
 	hero: {
 		title: 'A céged drága órákat veszít a kaotikus adminisztrációban, nem a munkában.',
@@ -225,6 +236,7 @@ const hu: Dict = {
 			{ title: 'Nincs kontroll a terepen', desc: 'A vezetőség nem látja, ki dolgozik, hol akad el a folyamat vagy mekkora a leterheltség.' },
 			{ title: 'Viták az ügyfelekkel', desc: 'A munka idejére és minőségére vonatkozó egyértelmű bizonyíték hiánya konfliktusokat szül.' },
 		],
+		shotAlt: 'A munkanaptár nézete a Cordiss admin felületén',
 	},
 	solution: {
 		eyebrow: 'A megoldás',

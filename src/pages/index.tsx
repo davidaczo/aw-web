@@ -10,6 +10,7 @@ import {
 import {
 	Dict, Locale, LOCALES, translations,
 } from '../i18n/translations';
+import { SITE_URL } from '../utils/constants';
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error' | 'invalid';
 
@@ -23,6 +24,9 @@ const FLOW_IMAGES = [
 const TIMELINE_TIMES = ['08:14', '16:42', '16:43'];
 
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'david.daczo@cordiss.com';
+
+const OG_LOCALES: Record<Locale, string> = { ro: 'ro_RO', en: 'en_US', hu: 'hu_HU' };
+const localePath = (l: Locale) => (l === 'ro' ? SITE_URL : `${SITE_URL}/${l}`);
 
 const TIMELINE_ICONS = [
 	(
@@ -182,7 +186,40 @@ const ContactForm: FC<{ t: Dict['form'] }> = ({ t }) => {
 
 const HomePage: NextPage = () => {
 	const { locale } = useRouter();
-	const t = translations[locale as Locale] ?? translations.ro;
+	const activeLocale = (locale as Locale) ?? 'ro';
+	const t = translations[activeLocale] ?? translations.ro;
+	const canonicalUrl = localePath(activeLocale);
+	const ogImage = `${SITE_URL}/images/logo.png`;
+
+	const organizationSchema = {
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: 'Cordiss',
+		url: SITE_URL,
+		logo: ogImage,
+		description: t.meta.description,
+		contactPoint: [{
+			'@type': 'ContactPoint',
+			telephone: '+40744885242',
+			email: contactEmail,
+			contactType: 'sales',
+			areaServed: 'RO',
+			availableLanguage: ['Romanian', 'English', 'Hungarian'],
+		}],
+	};
+
+	const howToSchema = {
+		'@context': 'https://schema.org',
+		'@type': 'HowTo',
+		name: t.solution.title,
+		description: t.solution.sub,
+		step: t.solution.flow.map((f, i) => ({
+			'@type': 'HowToStep',
+			position: i + 1,
+			name: f.label,
+			text: f.alt,
+		})),
+	};
 
 	useEffect(() => {
 		if (locale) document.documentElement.lang = locale;
@@ -210,6 +247,24 @@ const HomePage: NextPage = () => {
 		<>
 			<Head>
 				<title>{t.meta.title}</title>
+				<meta name='description' content={t.meta.description} />
+				<link rel='canonical' href={canonicalUrl} />
+				<link rel='alternate' hrefLang='ro' href={localePath('ro')} />
+				<link rel='alternate' hrefLang='en' href={localePath('en')} />
+				<link rel='alternate' hrefLang='hu' href={localePath('hu')} />
+				<link rel='alternate' hrefLang='x-default' href={localePath('ro')} />
+				<meta property='og:type' content='website' />
+				<meta property='og:title' content={t.meta.title} />
+				<meta property='og:description' content={t.meta.description} />
+				<meta property='og:url' content={canonicalUrl} />
+				<meta property='og:image' content={ogImage} />
+				<meta property='og:locale' content={OG_LOCALES[activeLocale]} />
+				<meta name='twitter:card' content='summary' />
+				<meta name='twitter:title' content={t.meta.title} />
+				<meta name='twitter:description' content={t.meta.description} />
+				<meta name='twitter:image' content={ogImage} />
+				<script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+				<script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 			</Head>
 
 			<header>
@@ -296,7 +351,7 @@ const HomePage: NextPage = () => {
 						</div>
 						<div className='problem-grid'>
 							<div className='shot problem-shot'>
-								<Image src='/images/calendar-list.png' alt='Cordiss' width={800} height={1678} />
+								<Image src='/images/calendar-list.png' alt={t.problems.shotAlt} width={800} height={1678} />
 							</div>
 							<div className='problems compact'>
 								{t.problems.cards.map((c, i) => (
