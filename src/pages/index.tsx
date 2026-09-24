@@ -46,6 +46,60 @@ const TIMELINE_ICONS = [
 	),
 ];
 
+const MaterialRow: FC<{
+	name: string;
+	qty: string;
+	meta: string;
+	note?: string;
+	done?: boolean;
+}> = ({
+	name, qty, meta, note, done,
+}) => (
+	<div className={`m-row${done ? ' done' : ''}`}>
+		<span className='m-icon'>
+			<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
+				<path d='m7.5 4.3 9 5.2M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z' />
+				<path d='M3.3 7 12 12l8.7-5M12 22V12' />
+			</svg>
+		</span>
+		<span className='m-body'>
+			<span className='m-name'>{name}</span>
+			<span className='m-meta'>
+				<b>{qty}</b>
+				{` · ${meta}`}
+			</span>
+			{note && <span className='m-note'>{note}</span>}
+		</span>
+	</div>
+);
+
+const MaterialsMockup: FC<{ t: Dict['materials']['mock'] }> = ({ t }) => (
+	<div className='phone' aria-hidden='true'>
+		<div className='phone-screen'>
+			<div className='phone-bar'>{t.screenTitle}</div>
+			<div className='m-alert'>
+				<span className='m-alert-title'>
+					<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
+						<path d='m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3zM12 9v4M12 17h.01' />
+					</svg>
+					{t.alertTitle}
+				</span>
+				<span className='m-alert-item'>{t.alertItem}</span>
+			</div>
+			<div className='m-card'>
+				<div className='m-group'>{t.plannedTitle}</div>
+				<MaterialRow name={t.oil} qty={t.oilPlanned} meta={`${t.loggedBy}08:20`} note={t.oilRemaining} />
+				<MaterialRow name={t.filter} qty={t.filterQty} meta={`${t.loggedBy}08:20`} note={t.filterDone} done />
+				<div className='m-add'>{`+ ${t.add}`}</div>
+				<div className='m-group spaced'>{t.usedTitle}</div>
+				<MaterialRow name={t.oil} qty={t.oilUsed} meta={`${t.loggedBy}16:38`} />
+				<MaterialRow name={t.filter} qty={t.filterQty} meta={`${t.loggedBy}16:38`} />
+				<div className='m-add'>{`+ ${t.add}`}</div>
+			</div>
+		</div>
+	</div>
+);
+
 const LanguageSelector: FC = () => {
 	const { locale, asPath } = useRouter();
 	const [open, setOpen] = useState(false);
@@ -404,6 +458,34 @@ const HomePage: NextPage = () => {
 						<div className='callout'>
 							<div className='stamp-mini'>✓</div>
 							<p>{t.timeline.callout}</p>
+						</div>
+					</div>
+				</section>
+
+				<section className='section' id='materiale' data-reveal>
+					<div className='wrap'>
+						<div className='section-head'>
+							<div className='eyebrow'>{t.materials.eyebrow}</div>
+							<h2>{t.materials.title}</h2>
+							<p className='sub'>{t.materials.sub}</p>
+						</div>
+						<div className='mat-feature'>
+							<MaterialsMockup t={t.materials.mock} />
+							<ul className='feat3'>
+								{t.materials.features.map((f, i) => (
+									<li key={f.title}>
+										<span className='idx'>{`0${i + 1}`}</span>
+										<div>
+											<h3>{f.title}</h3>
+											<p>{f.desc}</p>
+										</div>
+									</li>
+								))}
+							</ul>
+						</div>
+						<div className='callout'>
+							<div className='stamp-mini'>✓</div>
+							<p>{t.materials.callout}</p>
 						</div>
 					</div>
 				</section>
