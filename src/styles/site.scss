@@ -492,6 +492,9 @@ body { margin: 0; background: #fff; }
 	// The form is a white card inside the dark band: `.band p` must not tint its small print
 	.band .form .fine{color:var(--ink3)}
 	.band .form .fine a{color:var(--ink2)}
+	// …and its button is the header's green: the bright #2fa35d is for buttons on the dark green itself
+	.band .form .btn.p{background:var(--g);border-color:var(--g)}
+	.band .form .btn.p:hover{background:var(--gd);border-color:var(--gd)}
 
 	// Prețuri: a shorter head, so the three plans start higher on a laptop screen
 	&[data-page=preturi] .phead{padding:44px 0 56px}
