@@ -1,7 +1,7 @@
 import { onIdTokenChanged } from 'firebase/auth';
 import type { NextComponentType, NextPageContext } from 'next';
 import type { AppProps } from 'next/app';
-import { Poppins } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import Head from 'next/head';
 import nookies from 'nookies';
 import { FC, useEffect } from 'react';
@@ -17,15 +17,17 @@ import { ModalsContextProvider } from '../modules/ui/modal/contexts/modals.conte
 import { NavigationContextProvider } from '../navigation/contexts/navigation.context';
 import { HeaderContextProvider } from '../providers/header.context';
 import { LocaleContextProvider } from '../providers/locale.context';
-import { ThemeContextProvider, useTheme } from '../providers/theme.context';
+import { ThemeContextProvider } from '../providers/theme.context';
 import '../styles/globals.scss';
-import '../styles/landing.scss';
+import '../styles/site.scss';
 import { wrapper } from '../store/store';
 import { cookieOptions, getAppType, getIsAppWithFirebase } from '../utils';
 
-const poppins = Poppins({
-	weight: ['400', '500', '600', '700', '800'],
-	subsets: ['latin'],
+// latin-ext carries ș, ț, ă, î, â and ő, ű: without it the diacritics fall back to another font.
+const inter = Inter({
+	subsets: ['latin', 'latin-ext'],
+	variable: '--font-sans',
+	display: 'swap',
 });
 
 const toastOptions = {
@@ -51,7 +53,6 @@ type AppWithStoreProps = {
 };
 
 const AppWithStore: FC<AppWithStoreProps> = ({ Component, pageProps }) => {
-	const { isDark } = useTheme();
 	const api = useJsonApi();
 
 	// eslint-disable-next-line consistent-return
@@ -86,11 +87,10 @@ const AppWithStore: FC<AppWithStoreProps> = ({ Component, pageProps }) => {
 	}, []);
 
 	return (
-		<main className={poppins.className}>
+		<div className={inter.variable}>
 			<Head>
 				<title>Cordiss</title>
 				<meta name='viewport' content='width=device-width, initial-scale=1' />
-				<meta name='theme-color' content={isDark ? '#121212' : '#FFFFFF'} />
 			</Head>
 			<NavigationContextProvider>
 				<LocaleContextProvider>
@@ -99,13 +99,14 @@ const AppWithStore: FC<AppWithStoreProps> = ({ Component, pageProps }) => {
 							<DropdownsContextProvider>
 								<Toaster toastOptions={toastOptions} />
 								<Component {...pageProps} />
-								{getAppType() !== 'PROD' && <TestModeIndicator />}
+								{/* Only when NEXT_PUBLIC_APP is set to DEV or UAT: unset, it put "FOR TESTING" on cordiss.com. */}
+								{process.env.NEXT_PUBLIC_APP && getAppType() !== 'PROD' && <TestModeIndicator />}
 							</DropdownsContextProvider>
 						</ModalsContextProvider>
 					</HeaderContextProvider>
 				</LocaleContextProvider>
 			</NavigationContextProvider>
-		</main>
+		</div>
 	);
 };
 

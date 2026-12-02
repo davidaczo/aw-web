@@ -13,14 +13,13 @@
  * The HTML template may contain a {{company}} placeholder, substituted per
  * row from the CSV before sending.
  *
- * Both pitch-deck PNGs (RO + HU) are attached to every email regardless of
- * the row's language, matching the original plain-text cold-email script.
+ * Only the pitch-deck PNG matching the row's language (RO or HU) is attached.
  *
  * Flags:
  *   --file       CSV with header company,email,lang,name (required)
  *   --html       Path to the HTML template (default: scripts/email-templates/cold-email-<lang>.html per row)
  *   --subject    Subject template; {{company}} is substituted (default: the one below)
- *   --pdf        Path to a PDF to attach (default: scripts/Cordiss-Prezentare.pdf; pass "" to skip)
+ *   --pdf        Path to a PDF to attach (default: none)
  *   --send       Actually deliver; omit for a dry run
  *   --delay-ms   Delay between sends (default 1500)
  *
@@ -42,7 +41,7 @@ const SEND = args.includes('--send');
 const FILE = getArg('--file', null);
 const HTML_ARG = getArg('--html', null); // null = derive from row lang: email-templates/cold-email-<lang>.html
 const SUBJECT_TEMPLATE = getArg('--subject', '{{company}}, 3 luni gratuit — testăm Cordiss împreună cu voi');
-const PDF_ARG = getArg('--pdf', path.join(__dirname, 'Cordiss-Prezentare.pdf'));
+const PDF_ARG = getArg('--pdf', '');
 const DELAY_MS = Number(getArg('--delay-ms', 1500));
 const LOG_FILE = path.join(__dirname, 'sent-log.csv');
 
@@ -128,18 +127,21 @@ function loadPdfAttachment() {
 
 function loadPitchAttachments() {
 	const dir = path.resolve(__dirname, '..', 'public', 'email');
-	const files = [
-		{ file: 'pitch-email-ro.png', filename: 'Cordiss-pitch-RO.png' },
-		{ file: 'pitch-email-hu.png', filename: 'Cordiss-pitch-HU.png' },
-	];
-	return files
-		.filter(({ file }) => fs.existsSync(path.join(dir, file)))
-		.map(({ file, filename }) => ({
+	const files = {
+		ro: { file: 'pitch-email-ro.jpg', filename: 'Cordiss-pitch-RO.jpg', type: 'image/jpeg' },
+		hu: { file: 'pitch-email-hu.png', filename: 'Cordiss-pitch-HU.png' },
+	};
+	const byLang = {};
+	Object.entries(files).forEach(([lang, { file, filename, type = 'image/png' }]) => {
+		if (!fs.existsSync(path.join(dir, file))) return;
+		byLang[lang] = {
 			content: fs.readFileSync(path.join(dir, file)).toString('base64'),
 			filename,
-			type: 'image/png',
+			type,
 			disposition: 'attachment',
-		}));
+		};
+	});
+	return byLang;
 }
 
 const htmlTemplateCache = {};
@@ -198,7 +200,7 @@ async function main() {
 	console.log(`Mode:  ${SEND ? 'SEND (real emails will go out)' : 'DRY RUN (nothing will be sent)'}`);
 	console.log(`Input: ${resolvedFile} (${rows.length} rows)`);
 	console.log(`PDF:   ${pdfAttachment ? pdfAttachment.filename : '(none)'}`);
-	console.log(`Pitch: ${pitchAttachments.length ? pitchAttachments.map((a) => a.filename).join(', ') : '(none)'}`);
+	console.log(`Pitch: ${Object.values(pitchAttachments).map((a) => a.filename).join(', ') || '(none)'} (per row lang)`);
 	console.log(`Log:   ${LOG_FILE}\n`);
 
 	let sent = 0; let skipped = 0; let failed = 0; let invalid = 0; let noTemplate = 0;
@@ -227,7 +229,7 @@ async function main() {
 
 		const html = htmlTemplate.split('{{company}}').join(company);
 		const subject = SUBJECT_TEMPLATE.split('{{company}}').join(company);
-		const attachments = [pdfAttachment, ...pitchAttachments].filter(Boolean);
+		const attachments = [pdfAttachment, pitchAttachments[lang]].filter(Boolean);
 
 		if (!SEND) {
 			console.log(`\n--- DRY RUN: ${company} <${email}> [${lang}] ---`);
